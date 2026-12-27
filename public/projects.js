@@ -64,7 +64,7 @@ export const PROJECTS = [
     art: '<path d="M22 48V14l32-7v34" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><ellipse cx="14" cy="49" rx="10" ry="8" fill="currentColor"/><ellipse cx="46" cy="42" rx="10" ry="8" fill="currentColor"/>',
     state: ['En construcción, GPL-3.0', 'In progress, GPL-3.0'],
     lead: ['Versión para iOS de un reproductor de música libre.', 'An iOS port of an open-source music player.'],
-    more: ['Parte de limusic-android, de SimoHypers. Yo trabajo en la versión de iOS.', 'Based on limusic-android by SimoHypers. I work on the iOS version.'],
+    more: ['Parte de limusic-android, de SimoHypers. Yo trabajo en la versión de iOS, que todavía no es oficial.', 'Based on limusic-android by SimoHypers. I’m working on an iOS version, which isn’t official yet.'],
     stack: 'Kotlin Multiplatform, Compose, Swift, AVPlayer, GitHub Actions',
     notes: [
       [['Un solo código', 'One codebase'], ['Lo que dependía de la JVM pasa detrás de expect/actual, y Android conserva sus llamadas de siempre.', 'Whatever relied on the JVM moves behind expect/actual, and Android keeps the calls it always had.']],

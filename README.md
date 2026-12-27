@@ -1,42 +1,45 @@
 # dev.luvgeist.com
 
-Portfolio: una consola de cristal negro con un cartucho por proyecto. Cada cartucho carga una demo
-pequeña que funciona en el navegador.
+My portfolio: a black glass console with one cartridge per project. Each cartridge loads a small demo
+that runs in the browser.
 
-HTML, CSS y JavaScript nativos, sin dependencias ni compilación. Se publica la carpeta `public/`.
+Plain HTML, CSS and JavaScript, with no dependencies and no build step. In English and Spanish.
 
-## Verlo en local
+## Run it locally
 
 ```bash
 npx serve public
 ```
 
-## Publicarlo
+## Deploy
 
-Va en Cloudflare Workers como sitio estático, según `wrangler.jsonc`.
+It runs on Cloudflare Workers as a static site, set up in `wrangler.jsonc`.
 
 ```bash
 npx wrangler deploy
 ```
 
-## Dónde está cada cosa
+## What's where
 
-| Archivo | Qué contiene |
+| File | What it does |
 |---|---|
-| `public/projects.js` | Textos en español e inglés, icono y estado de cada proyecto |
-| `public/demos.js` | La demo de cada cartucho y lo que hacen los botones A y B |
-| `public/tree.js` | El cielo de habilidades y la constelación de cada proyecto |
-| `public/covers.js` | Películas inventadas y sus portadas, para la demo de Nitewick |
-| `public/app.js` | La consola: insertar, arrastrar, inclinación e idioma |
-| `public/sound.js` | Analizador de audio para el ecualizador de Limusic |
-| `public/logbook/` | Demo de Logbook, el panel de Mayfly. `sim.js` hace de servidor con datos simulados |
-| `public/lang.js` | Elige el idioma antes de pintar la página |
-| `public/_headers` | Cabeceras de seguridad: solo se carga lo que sale de esta web |
-| `public/shots/` | Capturas reales de las aplicaciones, con datos inventados |
-| `public/style.css` | Estilos |
+| `public/projects.js` | Name, texts, colour and icon of each project |
+| `public/demos.js` | The demo in each cartridge and what the A and B buttons do |
+| `public/tree.js` | The skills sky and each project's constellation |
+| `public/covers.js` | Made-up films and their covers, for the Nitewick demo |
+| `public/app.js` | The console: inserting, dragging, tilt and language |
+| `public/sound.js` | Audio analyser behind Limusic's sound wave |
+| `public/lang.js` | Picks the language before the first paint |
+| `public/style.css` | Styles |
+| `public/logbook/` | Demo of Logbook, Mayfly's dashboard. `sim.js` stands in for the server with simulated data |
+| `public/shots/` | Screenshots of the real apps, with made-up data |
+| `public/_headers` | Security headers: the page only loads what this site serves |
+| `src/worker.js` | Serves the music in ranges, which Safari on iOS needs |
 
-Para añadir un proyecto: una entrada en `projects.js` y una función con el mismo `id` en `demos.js`. Sus habilidades se añaden en `tree.js`.
+To add a project, add an entry to `projects.js` and a function with the same `id` to `demos.js`. Its skills go in `tree.js`.
 
-La música de `public/music/` son fragmentos de [HoliznaCC0](https://freemusicarchive.org/music/holiznacc0/) en dominio público (CC0 1.0).
+## Credits
 
-La tipografía, Geist, tiene licencia SIL OFL.
+The clips in `public/music/` are by [HoliznaCC0](https://freemusicarchive.org/music/holiznacc0/), in the public domain (CC0 1.0).
+
+The typeface is Geist, under the SIL Open Font License.
