@@ -33,6 +33,7 @@ npx wrangler deploy
 | `public/style.css` | Styles |
 | `public/logbook/` | Demo of Logbook, Mayfly's dashboard. `sim.js` stands in for the server with simulated data |
 | `public/shots/` | Screenshots of the real apps, with made-up data |
+| `public/github/` | Animated images for my GitHub profile |
 | `public/_headers` | Security headers: the page only loads what this site serves |
 | `src/worker.js` | Serves the music in ranges, which Safari on iOS needs |
 
