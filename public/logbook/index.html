@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logbook · luvgeist</title>
+<meta name="description" content="A live dashboard for preview environments: health, memory, events and streaming logs. Demo with simulated data.">
+<meta name="theme-color" content="#08080a">
+<link rel="canonical" href="https://dev.luvgeist.com/logbook/">
+<meta property="og:title" content="Logbook, the Mayfly dashboard">
+<meta property="og:description" content="Break something and watch it show up. Demo with simulated data.">
+<meta property="og:image" content="https://dev.luvgeist.com/og.jpg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/logbook/logbook.css">
+</head>
+<body>
+<header>
+  <a class="back" href="/#mayfly"><span aria-hidden="true">‹</span> luvgeist</a>
+  <h1>Logbook</h1>
+  <span class="live"><i class="dot" id="live-dot"></i><span id="live-text"></span></span>
+  <div class="stats"><span><span data-t="Entornos">Previews</span> <b id="s-count">0</b></span><span>RAM <b id="s-mem">0</b></span><span>CPU <b id="s-cpu">0</b></span></div>
+</header>
+
+<main>
+  <section class="lab">
+    <div>
+      <h2 data-t="Rompe algo y míralo aquí">Break something and watch it here</h2>
+      <p data-t="El panel con el que vigilo los entornos de Mayfly. Esta copia usa datos simulados y va a cámara rápida.">The dashboard I use to watch Mayfly’s environments. This copy runs on simulated data, sped up.</p>
+    </div>
+    <div class="acts">
+      <button type="button" data-do="open" data-t="Abrir PR">Open PR</button>
+      <button type="button" data-do="traffic" data-t="Pico de tráfico">Traffic spike</button>
+      <button type="button" data-do="leak" data-t="Fuga de memoria">Memory leak</button>
+      <button type="button" data-do="bug" data-t="Desplegar un bug">Ship a bug</button>
+      <button type="button" data-do="close" data-t="Cerrar PR">Close PR</button>
+    </div>
+    <p id="hint" role="status"></p>
+  </section>
+
+  <section class="previews"><h2><span data-t="Entornos activos">Active previews</span> <b id="p-count">0</b></h2><div class="cards" id="cards"></div></section>
+  <section class="events"><h2 data-t="Eventos">Events</h2><ul class="timeline" id="timeline" tabindex="0"></ul></section>
+
+  <section class="logs">
+    <div class="toolbar">
+      <h2>Logs <b id="logs-target"></b></h2>
+      <input type="search" id="filter">
+      <label><input type="checkbox" id="hide-health" checked> <span data-t="ocultar /health">hide /health</span></label>
+      <label><input type="checkbox" id="autoscroll" checked> <span data-t="seguir">follow</span></label>
+      <button type="button" id="pause"></button>
+      <button type="button" id="clear" data-t="Limpiar">Clear</button>
+    </div>
+    <div class="term" id="term" tabindex="0"></div>
+  </section>
+</main>
+
+<footer><span data-t="El original: FastAPI, Docker y Server-Sent Events.">The real one: FastAPI, Docker and Server-Sent Events.</span><a href="mailto:dev@luvgeist.com">dev@luvgeist.com</a></footer>
+
+<script src="/logbook/sim.js"></script>
+<script src="/logbook/logbook.js"></script>
+</body>
+</html>
