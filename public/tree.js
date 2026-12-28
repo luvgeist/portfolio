@@ -3,18 +3,20 @@ import { PROJECTS } from './projects.js';
 
 // Posición de cada estrella, en % del lienzo ancho. En móvil se intercambian los ejes.
 const SKILLS = {
-  'TypeScript': [7, 30], 'React': [17, 13], 'Python': [29, 40], 'PySpark': [20, 63], 'Delta Lake': [8, 82],
-  'JavaScript': [39, 18], 'Node.js': [51, 9], 'FastAPI': [51, 42], 'Postgres': [39, 70], 'SQLite': [50, 87],
-  'Docker': [62, 63], 'GitHub Actions': [74, 45], 'Cloudflare': [69, 14], 'AWS': [83, 21], 'Terraform': [93, 42], 'Playwright': [88, 67],
-  'Kotlin': [69, 88], 'Swift': [81, 88],
+  'Next.js': [10, 9], 'Tailwind': [18, 32],
+  'Vitest': [7, 56], 'TypeScript': [7, 30], 'React': [17, 13], 'Vega-Lite': [27, 14], 'Python': [29, 40], 'PySpark': [20, 63], 'Delta Lake': [8, 82],
+  'JavaScript': [39, 18], 'Node.js': [51, 9], 'Pytest': [40, 45], 'FastAPI': [51, 42], 'Postgres': [39, 70], 'SQLite': [50, 87], 'ffmpeg': [60, 29],
+  'Docker': [62, 63], 'Caddy': [76, 68], 'GitHub Actions': [73, 43], 'Cloudflare': [69, 14], 'AWS': [80, 9], 'IAM': [90, 11], 'S3': [96, 31], 'EC2': [84, 31], 'Terraform': [91, 52], 'Playwright': [86, 73],
+  'Compose': [60, 88], 'Kotlin': [69, 88], 'Swift': [81, 88],
 };
 // El orden es el del trazo.
 const USES = {
-  mayfly: ['FastAPI', 'Docker', 'GitHub Actions', 'Cloudflare', 'AWS', 'Terraform', 'Playwright'],
-  chartmoth: ['TypeScript', 'React', 'Python', 'PySpark', 'Delta Lake'],
-  nitewick: ['JavaScript', 'Node.js', 'Docker', 'SQLite'],
+  'sister-arson': ['Tailwind', 'TypeScript', 'Next.js', 'React'],
+  mayfly: ['Pytest', 'FastAPI', 'Docker', 'Caddy', 'GitHub Actions', 'Cloudflare', 'AWS', 'IAM', 'S3', 'EC2', 'Terraform', 'Playwright'],
+  chartmoth: ['Vitest', 'TypeScript', 'React', 'Vega-Lite', 'Pytest', 'Python', 'PySpark', 'Delta Lake'],
+  nitewick: ['JavaScript', 'Node.js', 'ffmpeg', 'GitHub Actions', 'Caddy', 'Docker', 'SQLite'],
   ghostcent: ['JavaScript', 'Python', 'Postgres', 'FastAPI', 'Docker'],
-  limusic: ['Kotlin', 'GitHub Actions', 'Swift'],
+  limusic: ['Compose', 'Kotlin', 'GitHub Actions', 'Swift'],
 };
 const NAMES = Object.keys(SKILLS);
 // Polvo de fondo, siempre igual.

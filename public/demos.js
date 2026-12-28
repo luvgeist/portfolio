@@ -349,4 +349,39 @@ function boogs(el, t) {
   };
 }
 
-export const DEMOS = { mayfly, chartmoth, nitewick, ghostcent, limusic, hola, boogs };
+// La tienda en pequeño: ocho muestras que se iluminan al entrar en el carrito.
+function sisterArson(el, t) {
+  const scents = [
+    ['candle', 'Last Candle', t('Cera de abeja, mecha apagada, miel fría', 'Beeswax, snuffed wick, cold honey')],
+    ['hymnal', 'Burnt Hymnal', t('Papel quemado, cuero, tinta de hierro', 'Charred paper, leather, iron ink')],
+    ['orchard', 'The Orchard Next Door', t('Higo verde, savia, ceniza tibia', 'Green fig, sap, warm ash')],
+    ['stone', 'Wet Stone', t('Caliza caliente, lluvia, musgo', 'Hot limestone, rain, moss')],
+    ['wine', 'Communion Red', t('Uva negra, roble, azúcar quemado', 'Black grape, oak, burnt sugar')],
+    ['water', 'Holy Water Damage', t('Minerales fríos, loto, yeso húmedo', 'Cold minerals, lotus, damp plaster')],
+    ['cat', 'The Cat Got Out', t('Pelo tibio, nata, heno seco', 'Warm fur, cream, dry hay')],
+    ['alibi', 'Alibi', t('Jabón blanco, lino almidonado, piel', 'White soap, starched linen, skin')],
+  ];
+  const cart = new Set([0]);
+  let now = 0;
+  el.innerHTML = `<div class="vials">${scents.map(([id, name], i) => `<button type="button" data-i="${i}" aria-label="${name}"><img src="shots/arson/${id}.webp" alt=""></button>`).join('')}</div>
+    <div class="line scent"><div><h4></h4><span class="tiny"></span></div><span class="tiny sum" aria-live="polite"></span></div>`;
+  const draw = () => {
+    el.querySelectorAll('.vials button').forEach((b, i) => { b.setAttribute('aria-pressed', i === now); b.classList.toggle('lit', cart.has(i)); });
+    el.querySelector('h4').textContent = scents[now][1];
+    el.querySelector('.scent .tiny').textContent = scents[now][2];
+    const n = cart.size, total = n * 7 - (n >= 5 ? 5 : 0);
+    el.querySelector('.sum').textContent = n ? t(`${n} ${n === 1 ? 'muestra' : 'muestras'}, ${total} €`, `${n} ${n === 1 ? 'sample' : 'samples'}, €${total}`) : t('Carrito vacío', 'Empty cart');
+  };
+  el.onclick = e => {
+    const b = e.target.closest('[data-i]');
+    if (b) { now = +b.dataset.i; draw(); }
+  };
+  draw();
+  return {
+    a: { get label() { return cart.has(now) ? t('Quitar', 'Remove') : t('Añadir muestra', 'Add sample'); }, run() { if (!cart.delete(now)) cart.add(now); draw(); } },
+    b: { label: t('Siguiente', 'Next one'), run() { now = (now + 1) % scents.length; draw(); } },
+    stop() { el.onclick = null; },
+  };
+}
+
+export const DEMOS = { 'sister-arson': sisterArson, mayfly, chartmoth, nitewick, ghostcent, limusic, hola, boogs };

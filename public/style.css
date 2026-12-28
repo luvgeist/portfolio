@@ -148,6 +148,14 @@ h2{font-size:25px;letter-spacing:-.03em;line-height:1.2}
 .covers button{width:56px;aspect-ratio:2/3;border-radius:5px;overflow:hidden;opacity:.7;transition:opacity .2s,transform .2s,box-shadow .2s}
 .covers button:hover{opacity:1;transform:translateY(-4px)}
 .covers [aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--glow)}
+/* Sister Arson */
+.vials{flex:1;min-height:0;display:flex;gap:4px}
+.vials button{flex:1 1 0;overflow:hidden;border-radius:8px;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
+.vials img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%;filter:brightness(.42) saturate(.7);transition:filter .4s}
+.vials button:hover img{filter:brightness(.7)}
+.vials [aria-pressed=true]{flex-grow:3.6}
+.vials .lit img{filter:none}
+.scent>div{display:flex;flex-direction:column}.sum{flex:none}
 /* Ghostcent */
 .money{flex:1;min-height:0;display:flex;align-items:center;gap:28px}
 .ring{position:relative;flex:none;width:164px;aspect-ratio:1;display:grid;place-items:center;text-align:center;line-height:1.2}
@@ -257,7 +265,7 @@ footer .mail{display:inline-block;margin:22px 0 26px;font-size:clamp(34px,7vw,84
 .github{display:flex;align-items:center;min-height:44px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
-@media(max-width:940px){
+@media(max-width:1060px){
   .stage{grid-template-columns:minmax(0,1fr)}
   .shelf{margin-inline:-20px;padding:12px 20px 20px;overflow-x:auto;scrollbar-width:none}
   .shelf .cart{flex:none}
@@ -275,7 +283,7 @@ footer .mail{display:inline-block;margin:22px 0 26px;font-size:clamp(34px,7vw,84
   .bar-top{padding:20px 20px 0}.demo{padding-inline:20px}
   .bar-top{flex-direction:column;gap:2px}#state{text-align:left}
   .ci{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:8px}.ci section{padding:8px 11px}.ci section::before,.ci ol{display:none}.ci p{display:block;margin-top:3px;font-size:13px;white-space:nowrap}
-  .covers{display:none}.poster{width:96px}
+  .covers{display:none}.poster{width:96px}.vials{gap:3px}.vials [aria-pressed=true]{flex-grow:5}
   .money{gap:14px}.ring{width:104px}.ring strong{font-size:22px}.ring .tiny,.money .tiny{font-size:13px}.money ul{gap:8px}.money li{grid-template-columns:28px 1fr;gap:8px;font-size:14px}.money .line{gap:4px}.money .ico{width:28px;height:28px}
   .last{position:static}.last div{font-size:14px}
   .player{gap:14px}.art{width:92px;align-self:flex-start}.track h4{font-size:19px}.ctrl{gap:8px}
@@ -291,5 +299,6 @@ footer .mail{display:inline-block;margin:22px 0 26px;font-size:clamp(34px,7vw,84
   header .pill{margin-left:auto}
   header p{flex:1;width:auto;font-size:16px}
   #lang{order:4}
+  .scent{display:block}
   .empty{gap:9px}.empty .ghost{width:66px}
 }

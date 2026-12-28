@@ -8,13 +8,27 @@ export const PROJECTS = [
     lead: ['Elige un cartucho para probar un proyecto.', 'Pick a cartridge to try a project.'],
   },
   {
+    id: 'sister-arson', shot: [1440, 900], color: '#f0995a', name: ['Sister Arson', 'Sister Arson'],
+    art: '<path d="M12 59V29C12 17 21 8 32 3c11 5 20 14 20 26v30Z" fill="currentColor"/><path d="M32 20c8 7 10 12 10 18a10 10 0 0 1-20 0c0-6 2-11 10-18Z" fill="#121216"/>',
+    state: ['Marca ficticia', 'Fictional brand'],
+    lead: ['Una tienda de perfumes para una marca inventada.', 'A perfume shop for a made-up brand.'],
+    more: ['Un ejemplo de lo que puedo hacer con tu marca: nombre, logo, imágenes y la tienda entera. Cuéntame qué vendes y te paso presupuesto.', 'A sample of what I can do for your brand: name, logo, images and the whole shop. Tell me what you sell and I’ll send you a quote.'],
+    link: { url: 'https://sisterarson.luvgeist.com', text: ['Entrar en la tienda', 'Visit the shop'] },
+    stack: 'Next.js, React, TypeScript, Tailwind CSS, Blender, Playwright',
+    notes: [
+      [['Una marca desde cero', 'A brand from scratch'], ['Ocho perfumes de un convento que se quemó, cada uno con su historia y su frasco en 3D.', 'Eight perfumes from a convent that burned down, each with its own story and its own 3D bottle.']],
+      [['Se compra de principio a fin', 'You can shop start to finish'], ['Un test para elegir, tus iniciales grabadas en el cristal, notas de regalo y un carrito que se acuerda de ti.', 'A quiz to choose, your initials engraved on the glass, gift notes and a cart that remembers you.']],
+      [['Con panel para la dueña', 'With a panel for the owner'], ['Precios, textos, existencias y pedidos en una pantalla. Cambias algo y la tienda cambia al momento.', 'Prices, texts, stock and orders on one screen. Change something and the shop changes right away.']],
+    ],
+  },
+  {
     id: 'mayfly', color: '#86cfc2', name: ['Mayfly', 'Mayfly'],
     art: '<path d="M32 22v34" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="16" r="6" fill="currentColor"/><path d="M29 27C12 6 2 14 6 23c3 7 13 9 23 7ZM35 27C52 6 62 14 58 23c-3 7-13 9-23 7Z" fill="currentColor" opacity=".55"/><path d="m31 56-7 7m9-7 7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
     state: ['Funciona, repositorio privado', 'Working, private repository'],
     lead: ['Entornos de prueba para cada Pull Request.', 'Preview environments for every pull request.'],
     more: ['Abres una PR y a los pocos pasos tiene su propia URL. La cierras y se borran el contenedor, el DNS y la imagen.', 'Open a PR and a few steps later it has its own URL. Close it and the container, the DNS record and the image are deleted.'],
     link: { url: '/logbook/', text: ['Probar Logbook, su panel de control', 'Try Logbook, its dashboard'] },
-    stack: 'Terraform, AWS, GitHub Actions, Cloudflare, Docker, FastAPI',
+    stack: 'AWS (EC2, S3, IAM, SSM), Terraform, GitHub Actions, Docker, Caddy, Cloudflare, FastAPI, Playwright, Pytest',
     notes: [
       [['Sin claves de AWS en CI', 'No AWS keys in CI'], ['GitHub Actions entra por OIDC con un rol limitado a este repositorio, y al servidor se llega por SSM, sin SSH.', 'GitHub Actions signs in through OIDC with a role scoped to this repository, and the host is reached through SSM, without SSH.']],
       [['Tests en cada entorno', 'Tests on every preview'], ['Playwright y axe-core recorren cada entorno ya publicado y dejan el resultado en la PR.', 'Playwright and axe-core go through each live environment and report back on the PR.']],
@@ -27,7 +41,7 @@ export const PROJECTS = [
     state: ['En construcción', 'In progress'],
     lead: ['Un editor de gráficas de arrastrar y soltar para datos de empresa.', 'A drag-and-drop chart builder for business data.'],
     more: ['Un lienzo para montar gráficas, sobre un pipeline que limpia y ordena los datos.', 'A canvas for building charts, on top of a pipeline that cleans and models the data.'],
-    stack: 'React, TypeScript, Vega-Lite, Python, PySpark, Delta Lake',
+    stack: 'React, TypeScript, Vega-Lite, Python, PySpark, Delta Lake, MinIO, Vitest, Pytest',
     notes: [
       [['Primero la interfaz', 'Frontend first'], ['Se construyó contra un proveedor de datos en memoria, con la misma interfaz que usará la API.', 'It was built against an in-memory data provider, with the same interface the API will use.']],
       [['Compartir sin servidor', 'Sharing without a server'], ['El tablero entero viaja codificado en la URL: páginas, gráficas y filtros.', 'The whole board travels encoded in the URL: pages, charts and filters.']],
@@ -40,7 +54,7 @@ export const PROJECTS = [
     state: ['Funciona en la red de casa', 'Working on the home network'],
     lead: ['Una videoteca propia para la red de casa.', 'A self-hosted video library for the home network.'],
     more: ['Saca título, año y episodio del nombre del archivo, y convierte lo que el navegador no entiende.', 'It reads title, year and episode from the file name, and converts whatever the browser can’t play.'],
-    stack: 'Node.js, SQLite, ffmpeg, Docker, JavaScript',
+    stack: 'Node.js, JavaScript, SQLite, ffmpeg, Docker, Caddy, GitHub Actions, Trivy',
     notes: [
       [['Cero dependencias npm', 'Zero npm dependencies'], ['Node ya trae servidor, base de datos y tests: hay menos que actualizar y menos por donde fallar.', 'Node already ships a server, a database and a test runner, so there’s less to update and less to break.']],
       [['Convertir al subir', 'Convert on upload'], ['Cuesta disco, pero reproducir apenas gasta procesador y saltar en el vídeo es inmediato.', 'It costs disk space, but playback barely uses the CPU and seeking is instant.']],
@@ -53,7 +67,7 @@ export const PROJECTS = [
     state: ['Uso personal', 'Personal use'],
     lead: ['Un presupuesto mensual a partir del CSV del banco.', 'A monthly budget from your bank’s CSV.'],
     more: ['Importas los movimientos, pones un límite por categoría y ves cuánto queda.', 'Import your transactions, set a limit per category and see what’s left.'],
-    stack: 'FastAPI, Python, Postgres, Docker, JavaScript',
+    stack: 'FastAPI, Python, SQLAlchemy, Postgres, Docker, JavaScript',
     notes: [
       [['Autoalojado', 'Self-hosted'], ['Se arranca con Docker Compose, junto a su propia base de datos Postgres.', 'It starts with Docker Compose, next to its own Postgres database.']],
       [['Entra por CSV', 'CSV in'], ['Se importa el archivo de movimientos, sin dar acceso a la cuenta del banco.', 'You import a file of transactions, without giving access to the bank account.']],
@@ -65,7 +79,7 @@ export const PROJECTS = [
     state: ['En construcción, GPL-3.0', 'In progress, GPL-3.0'],
     lead: ['Versión para iOS de un reproductor de música libre.', 'An iOS port of an open-source music player.'],
     more: ['Parte de limusic-android, de SimoHypers. Yo trabajo en la versión de iOS, que todavía no es oficial.', 'Based on limusic-android by SimoHypers. I’m working on an iOS version, which isn’t official yet.'],
-    stack: 'Kotlin Multiplatform, Compose, Swift, AVPlayer, GitHub Actions',
+    stack: 'Kotlin Multiplatform, Compose, Ktor, Koin, Swift, AVPlayer, GitHub Actions',
     notes: [
       [['Un solo código', 'One codebase'], ['Lo que dependía de la JVM pasa detrás de expect/actual, y Android conserva sus llamadas de siempre.', 'Whatever relied on the JVM moves behind expect/actual, and Android keeps the calls it always had.']],
       [['Reproductor nativo', 'Native player'], ['AVPlayer por debajo, con pantalla de bloqueo y centro de control. Como no lee WebM, en iOS se pide AAC.', 'AVPlayer underneath, with the lock screen and Control Center. It can’t read WebM, so iOS asks for AAC.']],
