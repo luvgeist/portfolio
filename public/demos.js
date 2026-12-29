@@ -349,16 +349,12 @@ function boogs(el, t) {
   };
 }
 
-// La tienda en pequeño: ocho muestras que se iluminan al entrar en el carrito.
+// La tienda en pequeño: cuatro muestras que se iluminan al entrar en el carrito.
 function sisterArson(el, t) {
   const scents = [
     ['candle', 'Last Candle', t('Cera de abeja, mecha apagada, miel fría', 'Beeswax, snuffed wick, cold honey')],
-    ['hymnal', 'Burnt Hymnal', t('Papel quemado, cuero, tinta de hierro', 'Charred paper, leather, iron ink')],
-    ['orchard', 'The Orchard Next Door', t('Higo verde, savia, ceniza tibia', 'Green fig, sap, warm ash')],
-    ['stone', 'Wet Stone', t('Caliza caliente, lluvia, musgo', 'Hot limestone, rain, moss')],
     ['wine', 'Communion Red', t('Uva negra, roble, azúcar quemado', 'Black grape, oak, burnt sugar')],
     ['water', 'Holy Water Damage', t('Minerales fríos, loto, yeso húmedo', 'Cold minerals, lotus, damp plaster')],
-    ['cat', 'The Cat Got Out', t('Pelo tibio, nata, heno seco', 'Warm fur, cream, dry hay')],
     ['alibi', 'Alibi', t('Jabón blanco, lino almidonado, piel', 'White soap, starched linen, skin')],
   ];
   const cart = new Set([0]);
@@ -369,7 +365,7 @@ function sisterArson(el, t) {
     el.querySelectorAll('.vials button').forEach((b, i) => { b.setAttribute('aria-pressed', i === now); b.classList.toggle('lit', cart.has(i)); });
     el.querySelector('h4').textContent = scents[now][1];
     el.querySelector('.scent .tiny').textContent = scents[now][2];
-    const n = cart.size, total = n * 7 - (n >= 5 ? 5 : 0);
+    const n = cart.size, total = n * 7 - (n === 4 ? 4 : 0);
     el.querySelector('.sum').textContent = n ? t(`${n} ${n === 1 ? 'muestra' : 'muestras'}, ${total} €`, `${n} ${n === 1 ? 'sample' : 'samples'}, €${total}`) : t('Carrito vacío', 'Empty cart');
   };
   el.onclick = e => {

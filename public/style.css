@@ -151,9 +151,9 @@ h2{font-size:25px;letter-spacing:-.03em;line-height:1.2}
 /* Sister Arson */
 .vials{flex:1;min-height:0;display:flex;gap:4px}
 .vials button{flex:1 1 0;overflow:hidden;border-radius:8px;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
-.vials img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%;filter:brightness(.42) saturate(.7);transition:filter .4s}
+.vials img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:brightness(.42) saturate(.7);transition:filter .4s}
 .vials button:hover img{filter:brightness(.7)}
-.vials [aria-pressed=true]{flex-grow:3.6}
+.vials [aria-pressed=true]{flex-grow:2.2}
 .vials .lit img{filter:none}
 .scent>div{display:flex;flex-direction:column}.sum{flex:none}
 /* Ghostcent */

@@ -14,9 +14,9 @@ export const PROJECTS = [
     lead: ['Una tienda de perfumes para una marca inventada.', 'A perfume shop for a made-up brand.'],
     more: ['Un ejemplo de lo que puedo hacer con tu marca: nombre, logo, imágenes y la tienda entera. Cuéntame qué vendes y te paso presupuesto.', 'A sample of what I can do for your brand: name, logo, images and the whole shop. Tell me what you sell and I’ll send you a quote.'],
     link: { url: 'https://sisterarson.luvgeist.com', text: ['Entrar en la tienda', 'Visit the shop'] },
-    stack: 'Next.js, React, TypeScript, Tailwind CSS, Blender, Playwright',
+    stack: 'Next.js, React, TypeScript, Tailwind CSS, WebGL, Blender, Playwright',
     notes: [
-      [['Una marca desde cero', 'A brand from scratch'], ['Ocho perfumes de un convento que se quemó, cada uno con su historia y su frasco en 3D.', 'Eight perfumes from a convent that burned down, each with its own story and its own 3D bottle.']],
+      [['Una marca desde cero', 'A brand from scratch'], ['Cuatro perfumes de un convento que se quemó. Al bajar, cada uno llega en su elemento: fuego, vino, agua o polvo.', 'Four perfumes from a convent that burned down. As you scroll, each one arrives in its own element: fire, wine, water or dust.']],
       [['Se compra de principio a fin', 'You can shop start to finish'], ['Un test para elegir, tus iniciales grabadas en el cristal, notas de regalo y un carrito que se acuerda de ti.', 'A quiz to choose, your initials engraved on the glass, gift notes and a cart that remembers you.']],
       [['Con panel para la dueña', 'With a panel for the owner'], ['Precios, textos, existencias y pedidos en una pantalla. Cambias algo y la tienda cambia al momento.', 'Prices, texts, stock and orders on one screen. Change something and the shop changes right away.']],
     ],
