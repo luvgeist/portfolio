@@ -21,6 +21,7 @@ function insert(i) {
   current = i;
   $('stage').dataset.section = $('notes').dataset.section = PROJECTS[i].id; // para contar cuánto retiene cada cartucho
   [...$('shelf').children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+  followShelf(first);
 
   slot.querySelectorAll('.out').forEach(e => e.remove());
   const old = slot.querySelector('.cart');
@@ -41,6 +42,12 @@ function insert(i) {
   }
   render();
   tree.light(PROJECTS[i].id);
+}
+
+// En pantallas estrechas la fila de cartuchos se desliza: el que está metido queda en el centro.
+function followShelf(first) {
+  const shelf = $('shelf'), box = shelf.getBoundingClientRect(), cart = shelf.children[current].getBoundingClientRect();
+  shelf.scrollBy({ left: cart.left + cart.width / 2 - box.left - box.width / 2, behavior: first || calm.matches ? 'instant' : 'smooth' });
 }
 
 function render() {
@@ -80,6 +87,7 @@ function renderAll() {
   renderShelf();
   tree.render();
   if (current < 0) return;
+  followShelf(true);
   $('slot').innerHTML = `<div class="cart">${inside(PROJECTS[current])}</div>`;
   render();
 }
