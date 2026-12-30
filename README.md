@@ -39,6 +39,10 @@ npx wrangler deploy
 
 To add a project, add an entry to `projects.js` and a function with the same `id` to `demos.js`. Its skills go in `tree.js`.
 
+## Visit counts
+
+Pages load `/visitant/count.js`, which counts visits and how long each `data-section` holds attention, without cookies or identifiers. It comes from a separate private project, so it isn't in this repository and is simply missing when you run the site locally.
+
 ## Credits
 
 The clips in `public/music/` are by [HoliznaCC0](https://freemusicarchive.org/music/holiznacc0/), in the public domain (CC0 1.0).

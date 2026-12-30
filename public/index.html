@@ -21,6 +21,7 @@
 <script src="lang.js"></script>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" type="module"></script>
+<script src="/visitant/count.js" defer></script>
 </head>
 <body>
 
@@ -69,7 +70,7 @@
 
   <section class="notes" id="notes"></section>
 
-  <section class="skills">
+  <section class="skills" data-section="skills">
     <h2 data-es="Habilidades">Skills</h2>
     <p class="info" id="skill" aria-live="polite"></p>
     <div class="chips" id="chips" role="group" aria-label="Cartridges" data-es-label="Cartuchos"></div>
@@ -77,13 +78,14 @@
   </section>
 </main>
 
-<footer id="contact">
+<footer id="contact" data-section="contact">
   <h2 data-es="¿Tienes un proyecto en mente?">Got a project in mind?</h2>
-  <p data-es="Acepto algunos proyectos por mi cuenta: aplicaciones web, tiendas, paneles de datos, automatización y despliegues. Cuéntame tu idea y te paso presupuesto. Y si solo quieres hablar de todo esto, escríbeme también.">I take on a few side projects: web apps, online shops, data dashboards, automation and deployments. Tell me your idea and I’ll send you a quote. If you just want to talk shop, write to me too.</p>
+  <p data-es="Cuéntamelo. Me gustan las aplicaciones web, las tiendas, los paneles de datos, la automatización y los despliegues. Y si solo quieres hablar de todo esto, escríbeme también.">Tell me about it. I like web apps, online shops, data dashboards, automation and deployments. If you just want to talk shop, write to me too.</p>
   <a class="mail" href="mailto:dev@luvgeist.com">dev@luvgeist.com</a>
   <div class="actions">
     <button type="button" class="pill" id="copy" aria-live="polite" data-es="Copiar correo">Copy email</button>
     <a class="github" href="https://github.com/luvgeist">GitHub</a>
+    <a class="github" href="/visitant/" data-es="Privacidad">Privacy</a>
   </div>
 </footer>
 

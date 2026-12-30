@@ -3,6 +3,7 @@
 //   stop   -> limpia temporizadores al sacar el cartucho
 import { analyse } from './sound.js';
 import { COVERS } from './covers.js';
+import { PROJECTS } from './projects.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ghost = '<svg class="ghost" viewBox="0 0 100 110" aria-hidden="true"><use href="#ghost"/><g class="eyes"><ellipse cx="35" cy="43" rx="7" ry="10"/><path d="m59 37 12 13m0-13L59 50" stroke="var(--ink)" stroke-width="4.500" stroke-linecap="round"/></g></svg>';
@@ -380,4 +381,43 @@ function sisterArson(el, t) {
   };
 }
 
-export const DEMOS = { 'sister-arson': sisterArson, mayfly, chartmoth, nitewick, ghostcent, limusic, hola, boogs };
+// Segundos con cada cartucho metido. Se cuenta aquí para enseñarlo en la demo y no sale del navegador.
+const visit = {};
+setInterval(() => {
+  const id = document.getElementById('stage').dataset.section;
+  if (!document.hidden) visit[id] = (visit[id] ?? 0) + 1;
+}, 1000);
+
+// Las dos caras de Visitant: lo que haces tú y lo único que queda, los totales de todo el mundo.
+function visitant(el, t) {
+  const steps = ['5 s', '15 s', '30 s', '1 min', '3 min'];
+  const sites = [
+    ['Portfolio', [['Sister Arson', 88, 65, 41, 21, 5], ['Limusic', 89, 78, 69, 48, 22], ['Nitewick', 83, 67, 45, 25, 3], ['Mayfly', 76, 52, 38, 17, 4]]],
+    ['Sister Arson', [[t('Portada', 'Opening'), 92, 58, 22, 6, 1], ['Last Candle', 81, 60, 37, 12, 2], ['Alibi', 74, 49, 26, 9, 1], [t('Test', 'Quiz'), 95, 86, 61, 24, 3]]],
+  ];
+  const clock = s => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
+  let all = false, n = 0;
+
+  const draw = () => {
+    if (all) {
+      const [site, rows] = sites[n];
+      el.innerHTML = `<div class="line"><h4>${site}</h4><span class="tiny">${t('Datos inventados', 'Made-up data')}</span></div>
+        <table class="stay"><thead><tr><td></td>${steps.map(s => `<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows.map(([name, ...cells]) =>
+          `<tr><th scope="row">${name}</th>${cells.map(v => `<td style="--v:${v / 2 + 4}%">${v}%</td>`).join('')}</tr>`).join('')}</tbody></table>
+        <span class="tiny">${t('Cuántos siguen ahí. Tú solo sumas uno.', 'How many are still there. You just add one.')}</span>`;
+      return;
+    }
+    const now = document.getElementById('stage').dataset.section, top = Object.entries(visit).sort((a, b) => b[1] - a[1]).slice(0, 4), max = top[0]?.[1] ?? 1;
+    el.innerHTML = `<div class="line"><h4>${t('Tu visita', 'Your visit')}</h4><span class="tiny">${t('Esto solo lo ves tú', 'Only you can see this')}</span></div>
+      <ul class="mine">${top.map(([id, s]) => `<li class="${id === now ? 'on' : ''}"><span>${t(...PROJECTS.find(p => p.id === id).name)}</span><div class="bar"><i style="--w:${s / max * 100}%"></i></div><b>${clock(s)}</b></li>`).join('')}</ul>`;
+  };
+  draw();
+  const timer = setInterval(() => { if (!all) draw(); }, 1000);
+  return {
+    a: { get label() { return all ? t('Ver mi visita', 'See my visit') : t('Ver lo que queda', 'See what’s kept'); }, run() { all = !all; draw(); } },
+    b: { get label() { return all ? t('Otra web', 'Other site') : t('Olvidarme', 'Forget me'); }, run() { if (all) n = 1 - n; else for (const id in visit) delete visit[id]; draw(); } },
+    stop() { clearInterval(timer); },
+  };
+}
+
+export const DEMOS = { visitant, 'sister-arson': sisterArson, mayfly, chartmoth, nitewick, ghostcent, limusic, hola, boogs };

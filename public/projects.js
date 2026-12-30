@@ -12,7 +12,7 @@ export const PROJECTS = [
     art: '<path d="M12 59V29C12 17 21 8 32 3c11 5 20 14 20 26v30Z" fill="currentColor"/><path d="M32 20c8 7 10 12 10 18a10 10 0 0 1-20 0c0-6 2-11 10-18Z" fill="#121216"/>',
     state: ['Marca ficticia', 'Fictional brand'],
     lead: ['Una tienda de perfumes para una marca inventada.', 'A perfume shop for a made-up brand.'],
-    more: ['Un ejemplo de lo que puedo hacer con tu marca: nombre, logo, imágenes y la tienda entera. Cuéntame qué vendes y te paso presupuesto.', 'A sample of what I can do for your brand: name, logo, images and the whole shop. Tell me what you sell and I’ll send you a quote.'],
+    more: ['Una marca hecha de principio a fin: nombre, logo, imágenes y la tienda entera.', 'A brand made from start to finish: name, logo, images and the whole shop.'],
     link: { url: 'https://sisterarson.luvgeist.com', text: ['Entrar en la tienda', 'Visit the shop'] },
     stack: 'Next.js, React, TypeScript, Tailwind CSS, WebGL, Blender, Playwright',
     notes: [
@@ -33,6 +33,20 @@ export const PROJECTS = [
       [['Sin claves de AWS en CI', 'No AWS keys in CI'], ['GitHub Actions entra por OIDC con un rol limitado a este repositorio, y al servidor se llega por SSM, sin SSH.', 'GitHub Actions signs in through OIDC with a role scoped to this repository, and the host is reached through SSM, without SSH.']],
       [['Tests en cada entorno', 'Tests on every preview'], ['Playwright y axe-core recorren cada entorno ya publicado y dejan el resultado en la PR.', 'Playwright and axe-core go through each live environment and report back on the PR.']],
       [['Coste: 0 €', 'Cost: €0'], ['Cabe en la capa gratuita de AWS, y una limpieza nocturna retira lo que nadie ha tocado en 7 días.', 'It fits in the AWS Free Tier, and a nightly job removes anything untouched for 7 days.']],
+    ],
+  },
+  {
+    id: 'visitant', shot: [1440, 900], color: '#c3a5f2', name: ['Visitant', 'Visitant'],
+    art: '<path d="M6 26c7 11 16 16 26 16s19-5 26-16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="m13 40-5 8m17-3-2 9m16-9 2 9m10-14 5 8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+    state: ['Uso personal, código privado', 'Personal use, private code'],
+    lead: ['Cuenta visitas sin saber quién eres.', 'It counts visits without knowing who you are.'],
+    more: ['Mide cuánto retiene cada cartucho de esta web, y también Sister Arson. El panel solo lo veo yo.', 'It measures how long each cartridge on this site holds attention, and Sister Arson too. Only I can see the dashboard.'],
+    link: { url: '/visitant/', text: ['Qué se guarda', 'What it keeps'] },
+    stack: 'JavaScript, Cloudflare Workers, D1, SQLite, Node.js',
+    notes: [
+      [['Sin cookies ni identificadores', 'No cookies, no identifiers'], ['Tu navegador solo dice «alguien ha llegado a 15 segundos aquí». Nada une un mensaje con otro.', 'Your browser only says “someone got to 15 seconds here”. Nothing ties one message to another.']],
+      [['Solo totales por día', 'Daily totals only'], ['Cada visita se suma a un contador. No hay una lista de visitas que perder o filtrar.', 'Each visit is added to a counter. There is no list of visits to lose or leak.']],
+      [['Y sin banner', 'And no banner'], ['Mide tan poco que no hace falta interrumpirte para pedir permiso.', 'It measures so little that there’s no need to interrupt you for permission.']],
     ],
   },
   {

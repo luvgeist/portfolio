@@ -14,6 +14,7 @@ const USES = {
   'sister-arson': ['Tailwind', 'TypeScript', 'Next.js', 'React'],
   mayfly: ['Pytest', 'FastAPI', 'Docker', 'Caddy', 'GitHub Actions', 'Cloudflare', 'AWS', 'IAM', 'S3', 'EC2', 'Terraform', 'Playwright'],
   chartmoth: ['Vitest', 'TypeScript', 'React', 'Vega-Lite', 'Pytest', 'Python', 'PySpark', 'Delta Lake'],
+  visitant: ['SQLite', 'JavaScript', 'Node.js', 'Cloudflare'],
   nitewick: ['JavaScript', 'Node.js', 'ffmpeg', 'GitHub Actions', 'Caddy', 'Docker', 'SQLite'],
   ghostcent: ['JavaScript', 'Python', 'Postgres', 'FastAPI', 'Docker'],
   limusic: ['Compose', 'Kotlin', 'GitHub Actions', 'Swift'],
@@ -77,7 +78,7 @@ export function createTree(el, info, chips, t, open) {
         + NAMES.map(n => `<button type="button" class="star" data-s="${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z"/></svg><span>${n}</span></button>`).join('');
       chips.innerHTML = PROJECTS.filter(p => USES[p.id])
         .map(p => `<button type="button" data-open="${p.id}"><svg viewBox="0 0 64 64" aria-hidden="true">${p.art}</svg>${t(...p.name)}</button>`).join('')
-        + `<a href="#contact">${t('Tu proyecto', 'Your project')}</a><button type="button" id="up">${t('Volver a la consola', 'Back to console')}</button>`;
+        + `<a href="#contact">${t('Tu proyecto', 'Your project')}</a><button type="button" id="up">${t('Ir arriba', 'Back to console')}</button>`;
       place();
       paint();
     },

@@ -19,6 +19,7 @@ function insert(i) {
   if (i === current) return;
   const first = current < 0, id = ++swap, slot = $('slot');
   current = i;
+  $('stage').dataset.section = $('notes').dataset.section = PROJECTS[i].id; // para contar cuánto retiene cada cartucho
   [...$('shelf').children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
 
   slot.querySelectorAll('.out').forEach(e => e.remove());
