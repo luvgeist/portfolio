@@ -45,7 +45,7 @@ export const PROJECTS = [
     stack: 'JavaScript, Cloudflare Workers, D1, SQLite, Node.js',
     notes: [
       [['Sin cookies ni identificadores', 'No cookies, no identifiers'], ['Tu navegador solo dice «alguien ha llegado a 15 segundos aquí». Nada une un mensaje con otro.', 'Your browser only says “someone got to 15 seconds here”. Nothing ties one message to another.']],
-      [['Solo totales por día', 'Daily totals only'], ['Cada visita se suma a un contador. No hay una lista de visitas que perder o filtrar.', 'Each visit is added to a counter. There is no list of visits to lose or leak.']],
+      [['Solo totales', 'Totals only'], ['Cada visita se suma a un contador. No hay una lista de visitas que perder o filtrar.', 'Each visit is added to a counter. There is no list of visits to lose or leak.']],
       [['Y sin banner', 'And no banner'], ['Mide tan poco que no hace falta interrumpirte para pedir permiso.', 'It measures so little that there’s no need to interrupt you for permission.']],
     ],
   },
