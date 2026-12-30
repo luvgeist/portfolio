@@ -415,7 +415,7 @@ function visitant(el, t) {
   const timer = setInterval(() => { if (!all) draw(); }, 1000);
   return {
     a: { get label() { return all ? t('Ver mi visita', 'See my visit') : t('Ver lo que queda', 'See what’s kept'); }, run() { all = !all; draw(); } },
-    b: { get label() { return all ? t('Otra web', 'Other site') : t('Olvidarme', 'Forget me'); }, run() { if (all) n = 1 - n; else for (const id in visit) delete visit[id]; draw(); } },
+    b: { get label() { return all ? t('Otra web', 'Other site') : t('Reiniciar tiempo', 'Reset timer'); }, run() { if (all) n = 1 - n; else for (const id in visit) delete visit[id]; draw(); } },
     stop() { clearInterval(timer); },
   };
 }
